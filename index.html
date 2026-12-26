@@ -32,7 +32,7 @@ nav { display: flex; flex-wrap: wrap; gap: 24px; }
 nav a { color: var(--muted); font-size: 14px; font-weight: 600; }
 nav a:hover, .site-footer a:hover { color: var(--blue); text-decoration: underline; }
 .hero { background: linear-gradient(115deg, #edf4fc, #fafcff 65%, #e9f1fc); border-bottom: 1px solid var(--line); }
-.hero-inner { padding-block: 56px; }
+.hero-inner { position: relative; padding-block: 56px; }
 .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .portrait-panel { display: flex; align-items: center; gap: 5px; width: 185px; max-width: 100%; padding: 9px 8px; border: 1px solid #d4e1ef; background: #f9fbff; border-radius: 10px; }
 .portrait-panel img { display: block; width: 58%; height: auto; mix-blend-mode: multiply; }
@@ -42,6 +42,14 @@ h1, h2, p, figure, blockquote, dl, dd { margin: 0; }
 h1 { font-size: clamp(49px, 6.5vw, 88px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; color: #173b73; }
 .role { margin-top: 25px; font-size: 21px; font-weight: 700; }
 .affiliation { color: var(--muted); margin-top: 5px; font-size: 17px; }
+.photo-gallery { position: absolute; right: 0; bottom: 18px; width: 58%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gallery-photo { height: 126px; padding: 7px; display: grid; place-items: center; overflow: hidden; border: 1px solid #d4e1ef; border-radius: 10px; background: #f9fbff; cursor: zoom-in; }
+.gallery-photo:hover { border-color: var(--blue); }
+.gallery-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photo-viewer { position: relative; max-width: min(94vw, 1400px); max-height: 92vh; padding: 30px 8px 8px; overflow: hidden; border: 1px solid #d4e1ef; border-radius: 12px; background: #fff; }
+.photo-viewer::backdrop { background: rgb(10 22 40 / 78%); }
+.photo-viewer > img { display: block; max-width: calc(94vw - 18px); max-height: calc(92vh - 48px); width: auto; height: auto; object-fit: contain; }
+.photo-viewer-close { position: absolute; top: 3px; right: 7px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font-size: 23px; line-height: 1; cursor: pointer; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .button { display: inline-flex; align-items: center; gap: 10px; padding: 10px 17px; border-radius: 8px; border: 1px solid var(--blue); font-size: 15px; font-weight: 650; }
 .primary { background: var(--blue); color: white; }
@@ -77,6 +85,8 @@ dt { color: var(--muted); font-weight: 600; }
 .site-footer .container { display: flex; justify-content: space-between; padding-block: 18px; }
 @media (max-width: 760px) {
   .container { width: min(1100px, calc(100% - 32px)); }
+  .photo-gallery { position: static; width: 100%; margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-photo { height: 132px; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding-block: 12px; }
   nav { gap: 16px; }
   html { scroll-padding-top: 120px; }
@@ -122,6 +132,20 @@ dt { color: var(--muted); font-weight: 600; }
           </div>
           <p class="role">Professor, Dept. of Data Science</p>
           <p class="affiliation">Cheongju University, Korea</p>
+        </div>
+        <div class="photo-gallery" aria-label="Photo gallery">
+          <button class="gallery-photo" type="button" aria-label="View 2019 photo">
+            <img src="assets/daddy2019.jpg" alt="Photo from 2019">
+          </button>
+          <button class="gallery-photo" type="button" aria-label="View 2021 photo">
+            <img src="assets/kj_2021.jpg" alt="Photo from 2021">
+          </button>
+          <button class="gallery-photo" type="button" aria-label="View 2018 Christmas drawing">
+            <img src="assets/xmas2018.png" alt="Christmas drawing from 2018">
+          </button>
+          <button class="gallery-photo" type="button" aria-label="View ys photo">
+            <img src="assets/ys.jpg" alt="Photo from the ys collection">
+          </button>
         </div>
       </div>
     </section>
@@ -204,6 +228,25 @@ dt { color: var(--muted); font-weight: 600; }
     </section>
   </main>
   <footer class="site-footer"><div class="container">© Sunghae Jun <a href="#home">Back to top ↑</a></div></footer>
+  <dialog class="photo-viewer" aria-label="Enlarged photo">
+    <button class="photo-viewer-close" type="button" aria-label="Close enlarged photo">×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const photoViewer = document.querySelector('.photo-viewer');
+    const photoViewerImage = photoViewer.querySelector('img');
+    document.querySelectorAll('.gallery-photo').forEach((button) => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('img');
+        photoViewerImage.src = image.src;
+        photoViewerImage.alt = image.alt;
+        photoViewer.showModal();
+      });
+    });
+    photoViewer.querySelector('.photo-viewer-close').addEventListener('click', () => photoViewer.close());
+    photoViewer.addEventListener('click', (event) => {
+      if (event.target === photoViewer) photoViewer.close();
+    });
+  </script>
 </body>
 </html>
-
